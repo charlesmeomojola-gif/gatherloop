@@ -5,7 +5,6 @@ on:
     branches:
       - main
 
-
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -25,7 +24,8 @@ jobs:
             az storage blob upload-batch \
               --account-name "${{ secrets.AZURE_STORAGE_ACCOUNT_NAME }}" \
               --source ./src \
-              --destination "$web" \
+              --destination '$web' \
+              --auth-mode login \
               --overwrite true
 
       - name: Azure Logout
